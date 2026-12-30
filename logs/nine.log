@@ -1,0 +1,10 @@
+PASS seven n=146 distinct_ball=13813864 shell=1471272660 shell_ball_matches=0
+PASS seven n=149 distinct_ball=14687080 shell=1597320081 shell_ball_matches=0
+PASS seven n=153 distinct_ball=15907564 shell=1777775850 shell_ball_matches=0
+PASS seven n=155 distinct_ball=16542376 shell=1873532430 shell_ball_matches=0
+PASS parent n=155 distinct_ball=16542376 shell=1873532430 shell_ball_matches=0
+PASS seven n=157 distinct_ball=17193856 shell=1973106135 shell_ball_matches=0
+PASS seven n=161 distinct_ball=18547684 shell=2184106680 shell_ball_matches=0
+PASS seven n=163 distinct_ball=19250464 shell=2295737640 shell_ball_matches=0
+PASS parent n=163 distinct_ball=19250464 shell=2295737640 shell_ball_matches=0
+PASS seven=13172851476 restrictions=4169270070 total=17342121546

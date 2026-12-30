@@ -1,0 +1,272 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.96in,top=0.99in,bottom=1in,headheight=15pt,headsep=17pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{132D42}
+\definecolor{sea}{HTML}{03675F}
+\hypersetup{pdftitle={Seven binary stabilizer codes of distance eight and a puncture code of dimension 76},pdfauthor={MrBentheBuilder},colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}QUANTUM CODES\quad / \quad RESEARCH PREPRINT}
+\fancyhead[R]{\small\sffamily\color{ink}30 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}MrBentheBuilder \quad / \quad Binary stabilizer codes}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newcommand{\page}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sec#1}{\sffamily\bfseries\fontsize{18}{21}\selectfont\color{ink}#1\quad #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries\large\color{sea}#1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\src}[2]{\href{#1}{#2}}
+\newcommand{\co}[1]{[\![#1]\!]}
+\renewcommand{\baselinestretch}{1.11}
+\begin{document}
+\pdfbookmark[1]{Results}{results}
+{\sffamily\bfseries\color{ink}\fontsize{23}{26}\selectfont Seven binary stabilizer codes of distance eight and a puncture code of dimension 76\par}
+\vspace{4pt}
+{\sffamily\large MrBentheBuilder \quad\color{sea}Independent Researcher\par}
+\vspace{5pt}
+\textbf{Abstract.} I give seven binary stabilizer matrices with exact distance eight. At each listed pair $(n,k)$ they raise a lower bound of seven in the specified Grassl table snapshot to eight. I determine the binary puncture code for a family extending the 255-qubit construction of Galindo, Hernando and Sastriques-Guardiola [2]. For each admissible coupling its masks form a 76-dimensional space with weights congruent to 0 or 3 modulo 4. Two explicit masks yield pure codes at lengths 155 and 163. The other five lengths in the table below are impossible by this direct restriction. At both lengths I distinguish the realizations under product unitaries and permutations. A trace argument proves the classification. Two independent enumerations check it.
+
+\sub{Seven parameter sets}
+\textbf{Theorem 1.} For every row below, a pure binary $\co{n,k,8}$ stabilizer code exists. The files in \texttt{seven/} specify it completely up to stabilizer signs.
+
+\begin{center}\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{rrrrrl}
+\toprule
+$n$ & $k$ & $n-k$ & Table $k_8$ & Table $d_{\rm low}(n,k)$ & Direct restriction of [2]\\
+\midrule
+146&105&41&104&7&Excluded\\
+149&107&42&106&7&Excluded\\
+153&111&42&110&7&Excluded\\
+155&113&42&112&7&Constructed\\
+157&115&42&114&7&Excluded\\
+161&119&42&118&7&Excluded\\
+163&121&42&120&7&Constructed\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $k_8$ denotes the largest $k$ with tabulated lower bound at least eight in the 4 November 2026 snapshot archived by Girard [3,4]. Each increase is one logical qubit. The last column concerns the operation defined in Section 2 only.
+
+\sub{Scope}
+At fixed length and distance the table counts logical qubits. Nine matrices realize the seven parameter sets. At the two repeated parameters I distinguish the codes by counting weight-eight commuting Paulis through a pair of sites. I attribute the parent family and its weight-eight support to [2]. I make no claim of priority, global optimality, decoder performance or seven independent construction methods. Sections 1, 7 and 8 describe the computation and its reproducibility. Sections 2--6 give the structural proof and constructions.
+
+
+\page{1}{Distance and purity certificates}
+Ignore global phases. A Pauli is a binary pair $(x,z)$, with $(1,0),(0,1),(1,1)$ denoting $X,Z,Y$ on a site. Its weight is the number of nonzero sites. Write
+\[
+ [(x,z),(u,v)]_s=x\cdot v+z\cdot u .
+\]
+The rows of a check matrix span $S$. The syndrome lists the symplectic pairings with those rows. The code encodes $k=n-\dim S$ logical qubits when $S$ is isotropic. Its distance is the minimum weight in $S^{\perp_s}\setminus S$. In the present codes every nonzero word in $S^{\perp_s}$ has weight at least eight, including every nonzero stabilizer.
+
+\sub{Proof of Theorem 1}
+Binary elimination and pairwise products verify the asserted ranks and zero symplectic Gram matrices. For a fixed length put $B=\{e:\wt(e)\le3\}$ and $T=\{e:\wt(e)=4\}$. The verifier tests injectivity of the syndrome map on $B$ and disjointness of its images on $B$ and $T$.
+
+A nonzero commuting Pauli of weight at most six splits into two different elements of $B$ with equal syndrome. At weight seven split its support into four and three sites. Conversely a forbidden equality gives a nonzero commuting Pauli of weight at most seven by addition. Equal syndromes within $T$ are allowed. In fact the two halves of any weight-eight logical witness give such an equality.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{rrrl}
+\toprule
+$n$ & $|B|$ & $|T|$ & Logical witness on zero-based sites\\
+\midrule
+146&13,813,864&1,471,272,660&\texttt{Z3 Z83 X0 Z124 Y51 X25 X34 X73}\\
+149&14,687,080&1,597,320,081&\texttt{X122 Y54 X62 Z4 Y1 Y143 X33 X110}\\
+153&15,907,564&1,777,775,850&\texttt{X30 Z61 Y73 Z117 X102 X88 Y146 Z51}\\
+155&16,542,376&1,873,532,430&\texttt{Y25 Z53 Y18 X105 Z51 Y23 Z138 X122}\\
+157&17,193,856&1,973,106,135&\texttt{Y124 Y155 Z151 Z113 Y42 Z138 Z123 X69}\\
+161&18,547,684&2,184,106,680&\texttt{Y22 Y94 Z44 Z58 X116 Y79 Z103 X73}\\
+163&19,250,464&2,295,737,640&\texttt{X110 X133 Y26 Y62 Z15 Z77 Y66 Y103}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The counts are $\sum_{j=0}^3 3^j\binom nj$ and $81\binom n4$. The program \texttt{distance.rs} generates each support once and tries every assignment of nonidentity single-site Paulis. A bit filter rejects absent syndromes. For a possible match it compares full syndromes in the corresponding bucket. Neither test found a forbidden equality. Each listed witness has zero syndrome and raises the row rank by one, as verified by \texttt{verify.py}. Thus the distance is exactly eight.\done
+
+\sub{A check on the collision criterion}
+At length 146 the two halves \texttt{Z3 Z83 X0 Z124} and \texttt{Y51 X25 X34 X73} have the same nonzero syndrome. Each weight-eight witness has $\binom84/2=35$ such unordered splits. The verifier checks these equalities as a positive control. It would be incorrect to demand that all weight-four syndromes be distinct.
+
+
+\page{2}{The parent family and its puncture code}
+Index positions by $x=\xi^i$, $0\le i<255$, in $L=\F_{256}$, where $\xi$ is the class of $t$ modulo $t^8+t^4+t^3+t^2+1$. Exponents are modulo 255. Let $I_b$ be the doubling orbit of $b$. Write $E_b$ for the binary evaluation space on this orbit. Its scalar extension to $L$ is spanned by the monomials $x^j$ for $j\in I_b$. For orbits of size eight its elements are $\tr(u x^b)$, $u\in L$, using absolute trace. Also $E_0=\langle\one\rangle$. These descriptions follow by expanding the trace and using independence of distinct monomials on $L^\times$ [2, Section 4].
+
+\sub{Data from the 255-qubit construction}
+Let $C$ be the sum of all orbit spaces except $E_1,E_3$. Put $U=E_{-5}=E_{95}$. To obtain $C_2$, remove $E_0$ and $E_5$ from this direct sum and replace $U$ by a hyperplane $K$ in $U$. Take a complement $C_1$ so $C=C_1\oplus C_2$, and choose row bases $G_1,G_2$. The dimensions of $C,C_1,C_2$ are $239,10,229$. The split of [2, Table 1] uses the span of $\tr(\xi^j x^{95})$, $1\le j\le7$, for $K$.
+
+For a binary $10\times10$ matrix $T$ let $N$ be the row space of
+\[
+ \begin{pmatrix}G_1&TG_1\\G_2&0\\0&G_2\end{pmatrix},
+ \qquad S=N^{\perp_s}.
+\]
+Call $T$ admissible when $T$ and $T+I$ are invertible and $S\subseteq N$. The block construction is [2, Definition 3.5]. I allow arbitrary $K$ and complements $C_1$, extending the split in [2, (4.1) and Theorem 4.3]. In particular $\dim S=510-(10+2\cdot229)=42$. For a binary mask $m$ restrict both halves of every row of $S$ to the sites on which $m$ is one. Denote the set of masks preserving pairwise commutation by $\mathcal P(S)$. This is the binary puncture code of Rains [1, p. 4]. Loss of rank is permitted in this definition.
+
+\sub{Classification}
+\textbf{Theorem 2.} Put $D=C^\perp$, $A=C_2^\perp$ for ordinary dot products. Let $*$ denote componentwise multiplication and set
+\[
+ R=\langle a*b:a,b\in A\rangle^\perp .
+ \qquad\text{Then}\qquad
+ \mathcal P(S)=R\oplus\langle\one\rangle,\quad \dim R=75 .
+\]
+Every vector of $R$ has weight divisible by four. The assertion holds for every such hyperplane and every admissible coupling, with $R$ computed for that hyperplane. It concerns direct restriction of the full row space. Dropping independent generators or replacing the parent by another code is outside the theorem.
+
+\sub{One explicit admissible parent}
+For the displayed split take $u_j=\tr(\xi^j x^{95})$ and $e\in E_5$ with $e\cdot u_j=[j=0]$. Put $V=(\one,u_0,e,u_1,\ldots,u_7)^t$ as a list of rows. Use
+$X=\operatorname{diag}(C_{3},C_{7})$ where $C_s$ has ones on its superdiagonal and last row $(1,1,0,\ldots,0)$, other entries zero. Generate $S$ by $D\times D$ and $(V\mid XV)$. The Gram matrix $VV^t$ has blocks $1,\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right),0_7$, so $XVV^t$ is symmetric. With $P=G_1V^t$ the coupling is $T=PX^tP^{-1}$, as follows from the graph calculation below. Neither $z^s+z+1$ has a binary root. For any other $K$, choose a basis $u_1,\ldots,u_7$ of $K$ and $u_0\in U\setminus K$. The same construction works since the Gram matrix is unchanged and $P$ remains invertible.
+
+
+\page{3}{Why only two forms can occur}
+\textbf{Proof of Theorem 2.} Over $L$, monomials pair to zero unless their exponents sum to zero modulo 255. Consequently
+\[
+ D=E_{-1}\oplus E_{-3},\qquad
+ A=D\oplus\langle\one\rangle\oplus U\oplus\langle e\rangle .
+\]
+Here $e$ is the unique nonzero member of $E_5$ perpendicular to $K$, by the perfect pairing of opposite orbits. In particular $D$ pairs trivially with $A$ since the opposite exponents of $D$ are absent from $A$. Thus $D\subseteq C_2$. Write $W=A/D$ and identify the last three summands with their images in $W$.
+
+\sub{A graph on a ten-dimensional space}
+The map $p(a)=G_1a^t$ on $A$ has kernel $D$ and identifies $W$ with $\F_2^{10}$. Pairing with the three row blocks of Section 2 shows that $(a,b)\in S$ exactly when $a,b\in A$ and $p(b)=Tp(a)$. Thus $S$ contains $D\times D$ and modulo it is the graph of $F=p^{-1}Tp$. Both $F$ and $F+I$ are invertible. No invariant subquotient can have a binary eigenvalue, by factoring the characteristic polynomial along the invariant flag.
+
+For $m\in\mathcal P(S)$ put $h_m(a,b)=m\cdot(a*b)$. Pairing against $(0,d)$ for $d\in D$ shows $h_m(A,D)=0$ since every $a\in A$ occurs as a first component. Thus $h_m$ induces a symmetric form $H$ on $W$. Let $G$ be the form for the full mask. The graph pairings give
+\[
+ H(Fu,v)=H(u,Fv),\qquad G(Fu,v)=G(u,Fv).
+\]
+The radical of $G$ is $K$. Indeed $\one$ has norm one and is orthogonal to $U,e$, and $U$ is totally isotropic and pairs with $e$ with kernel $K$. Hence $F$ preserves $K$. On $W/K$ its characteristic polynomial is an irreducible cubic, since a reducible cubic has a root. The induced action and its dual are irreducible.
+
+\sub{A rank bound from three trace moments}
+Write $M_j=\sum_{x\in L^\times}m_x x^j$. After scalar extension, $h_m(D,D)=0$ kills every moment with exponent in $(I_{-1}\cup I_{-3})+(I_{-1}\cup I_{-3})$. In particular $M_{-5},M_{-10},M_{-15},M_{-25}$ vanish since
+\[
+ 5=1+4,\quad 10=2+8,\quad 15=3+12,\quad 25=1+24.
+\]
+All their conjugates vanish as $M_{2j}=M_j^2$. In particular $H(\one,U)=0$. For $u\in U$, binary squaring gives $H(u,u)=H(\one,u)=0$, so $H$ is alternating on $U$.
+
+
+\page{4}{The radical and the mask dimension}
+Identify $u\in L$ with $\tr(u x^{-5})\in U$. Expand the trace on the second argument. The terms $j=0,1,2,6,7$ vanish by the moment calculation, leaving
+\begin{align*}
+ H(u,v)&=\tr\left(u\sum_{j=0}^7 M_{-5(1+2^j)}v^{2^j}\right)\\
+ &=\tr\left(u\left(M_{-45}v^8+M_{-85}v^{16}+M_{-165}v^{32}\right)\right).
+\end{align*}
+If $H|_{U\times U}$ is nonzero, its radical has dimension at most two. Indeed the trace pairing is nondegenerate and the polynomial in $v^8$ has degree at most four. The substitution $v\mapsto v^8$ is bijective.
+
+\sub{Eliminating the nonzero case}
+Let $J=\rad(H|_{K\times K})$. This space is $F$-invariant and has odd dimension since $K$ has dimension seven and alternating forms have even rank. The map
+\[
+ J\longrightarrow (W/K)^*,\qquad z\longmapsto (w+K\longmapsto H(z,w))
+\]
+intertwines $F$ with the transpose of its induced action. Its image annihilates $\one+K\ne0$ because $J\subseteq U$. Irreducibility forces the image to vanish. Thus $J$ annihilates all of $W$, so $J$ lies in the radical on $U$ itself. If $H$ were nonzero on $U\times U$, the bound just proved would give $\dim J\le2$, forcing an invariant line. This is impossible.
+
+Now $J=K$ and $H$ descends to $W/K$. Use the basis given by $\one$, any $u\in U\setminus K$, and $e$. One of $H,H+G$ has first diagonal entry zero. Its first two rows are supported only in the third column. This form is singular and its radical is invariant, so it vanishes on the entire quotient. Hence $H=0$ or $H=G$. The corresponding masks form $R$ and $\one+R$. Both classes suffice since they give zero or unchanged dot products on $A$.
+
+\sub{Computing the dimension}
+Set $A_0=D+\langle\one\rangle+U$, $P=\{0\}\cup I_{-1}\cup I_{-3}\cup I_{-5}$, $T'=P+P$ modulo 255, and $Q=(\mathbb Z/255)\setminus T'$. The span of products in $A_0$ has dimension $|T'|=155$ by scalar extension. Products of $e$ with $A_0$ contribute 25 further dimensions. To see independence modulo $T'$, expand $e=\tr(c x^5)$ with $c\ne0$. All eight coefficients on $I_5$ are nonzero.
+
+
+\page{5}{Weights and two explicit restrictions}
+In $e\sum_{p\in P}a_p x^p$, exponents $9,7,35$ outside $T'$ isolate respectively $a_{-1},a_{-3},a_{-5}$ via $9=-1+10$, $7=-3+10$, $35=-5+40$. Doubling those exponent pairs isolates all 24 nonconstant coefficients. Once they vanish, exponent $5\in Q$ isolates $a_0$. Since $e*e=e$, the dimension is $155+25=180$, giving $\dim R=75$. This is the residue check needed here and for the weight argument.
+\begin{small}
+\begin{verbatim}
+P = {(a << j) % 255 for a in (0,-1,-3,-5) for j in range(8)}
+I = {(5 << j) % 255 for j in range(8)}
+T = {(a+b) % 255 for a in P for b in P}
+Q = set(range(255)) - T
+assert (len(P),len(T)) == (25,155) and 5 in Q
+assert Q.isdisjoint({-a % 255 for a in Q})
+for t,a in [(9,-1),(7,-3),(35,-5)]:
+    assert t in Q and {p for p in P if (t-p)%255 in I} == {a%255}
+\end{verbatim}
+\end{small}
+Let $R_0=\langle a*b:a,b\in A_0\rangle^\perp$. Its scalar extension has exponent set $-Q$, disjoint from its negative. Thus $R_0$ is self-orthogonal. The function $\wt(r)/2\bmod 2$ is linear there by even intersections. It is invariant under cyclic shifts. The sum of all 255 shifts of $r$ is zero because $r$ has even weight. Applying the function gives 255 times its value, hence zero. Thus $R\subseteq R_0$ is doubly even. Complements have weight $3\bmod4$.\done
+
+\textbf{Corollary.} Directly retaining all projected rows cannot give lengths 149, 153, 157 or 161, all congruent to one. It also cannot give 146, congruent to two. This last exclusion follows as well by complementing a putative mask of weight 146.
+
+\sub{Two masks for the split in Table 1 of [2]}
+\textbf{Theorem 3.} For that split and any admissible coupling, the following masks give pure $\co{155,113,8}$ and $\co{163,121,8}$ codes. Hexadecimal bit $i$, counting from the least significant bit at zero, retains position $\xi^i$.
+\begin{small}
+\begin{verbatim}
+155  700e04b52c1fd93f9e861088a788b5f3ed78e98674a871ffffdf7ffdff7ffe7f
+163  6eb142ff54624d16e7aff1bb265791a58df75ac3df0de7aeffdf7fbdfe7f7e1f
+\end{verbatim}
+\end{small}
+\textbf{Proof.} Each mask preserves the full dot product on $A$ on all $26^2$ ordered basis pairs. Restriction has rank 26 on $A$, so it preserves all 42 dimensions of $S$. These finite checks are reproduced in \texttt{parent/parent.py} and \texttt{proof/mask\_audit.py}. The masks can be sought in $\one+R$ by fixing the witness positions to one.
+
+
+\page{6}{Distance after restriction and inequivalence}
+The spaces $C,C_2$ have binary minimum distances at least five and eight. Indeed they have consecutive field checks $x^{-j}$ for $1\le j\le4$ and $0\le j\le6$, respectively, by the descriptions of $D,A$. On any $s$ distinct sites, $s$ consecutive such checks have full rank by the Vandermonde determinant.
+
+Each nonzero member $(u,v)$ of $N$ in $C_2\times C_2$ has weight at least eight. Otherwise $u,v,u+v$ are nonzero in $C$ by invertibility of $T$ and $I+T$. Their three binary weights sum to twice the Pauli weight, so the latter is at least $\lceil15/2\rceil=8$. Every word centralizing the restricted rows extends by zeros to a member of $N$ with unchanged weight.
+
+The indicator $y$ of $\{10,58,93,95,117,118,136,155\}$ in the one-based numbering of [2, Table 2] belongs to $C_2$ and both masks keep its entire support. Appending its restriction to a restricted basis of $A$ gives rank 27 in each case. Thus $(y,0)$ restricted to either mask centralizes the rows but lies outside their span, proving Theorem 3.\done
+
+\sub{A support invariant}
+\textbf{Theorem 4.} At each of 155 and 163 sites the Section 1 code is inequivalent to the corresponding fixed restriction in Theorem 3, even under a permutation and arbitrary single-qubit unitaries.
+
+I use Rains's exact-support enumerator $B_S$ [7, Section 1, p.~3]. Let $b(i,j)$ count phase-free weight-eight Paulis in the centralizer whose supports contain both $i$ and $j$. Include stabilizers. For the code projector $\Pi$ and exact support $B$ the corresponding centralizer count is
+\[
+ \frac{1}{\tr_{\!M}(\Pi)}
+ \sum_{\operatorname{supp} E=B}\tr_{\!M}(\Pi E\Pi E^\dagger),
+\]
+where $\tr_{\!M}$ denotes matrix trace and $E$ ranges over the tensor Pauli basis. A centralizing Pauli preserves the code. Any other Pauli anticommutes with a check and takes the code into an orthogonal eigenspace. The normalized summands are therefore one and zero respectively.
+
+Conjugation by product unitaries preserves the exact-support operator space, since it preserves the identity and the traceless space on every factor. It acts unitarily on the equal-norm orthogonal basis. The sum of the quadratic form over this basis is unchanged. Summing over size-eight supports containing the specified pair proves invariance of $b(i,j)$ up to relabeling.
+
+
+\page{7}{Counting the invariant and checking the proof}
+\textbf{Proof of Theorem 4, continued.} For each mask count the weight-eight binary words in $C_2$ supported entirely on its retained positions. Let $p$ be the least number containing any particular pair. Each such word $w$ contributes three distinct centralizer Paulis via $(w,0),(0,w),(w,w)$. This gives $b(i,j)\ge3p$ at every pair for every coupling of Theorem 3.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & Binary words & $p$ & Restricted $b(i,j)\ge$ & Section 1 $b(0,1)$\\
+\midrule
+155 & 230,494 & 454 & 1,362 & 31\\
+163 & 350,569 & 617 & 1,851 & 30\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the binary count, group all four-subsets by the sum of their restricted $A$ columns. Distinct subsets in a group are disjoint by the minimum distance of $C_2$. Count all partners for each four-subset containing a fixed pair and divide by $\binom62=15$ for the choices of two other sites on that side.
+
+For Section 1, match syndromes of weight-four errors containing site 0 but excluding site 1 against those containing 1 but excluding 0. Matches have disjoint supports by Section 1. The cross-counts 620 and 600 divide by $\binom63=20$ since the sides are distinguished. A second implementation counts each labeled word once. For binary words it groups the four smallest sites together. For Paulis it groups site 0 with the three smallest of the other six sites after removing 0 and 1. In both rows $b(0,1)<3p$. No permutation can match the two sets of incidences.\done
+
+\sub{An independent finite check of Theorem 2}
+Set $B=\langle d*a:d\in D,a\in A\rangle^\perp$. The computed dimensions of $B,R$ are 95 and 75. On $B/R$ there are $2^{20}$ distinct forms $H$. For each, put $J'=\ker H\cap\ker G$. Reject the form if $J'$, $\ker H/J'$ or $\ker(H+G)/J'$ has dimension one. These are invariant subquotients. Both implementations verified that $R$ is doubly even and orthogonal to $B$, so the residue is constant per class.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Weight modulo four & 0 & 1 & 2 & 3\\
+\midrule
+Classes & 270,336 & 253,952 & 253,952 & 270,336\\
+Surviving classes & 1 & 0 & 0 & 1\\
+Form & $0$ & none & none & $G$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Python uses ranks. Rust counts kernel elements directly. Both recover the same distribution for the published split. For an extra check on hyperplanes, write $e=\tr(c x^5)$ with $c\ne0$. Relabelings $x\mapsto ax$ and $x\mapsto x^2$ multiply $c$ by fifth powers and send $c$ to $c^{128}$, respectively. The latter acts transitively on the four nonzero residues of the exponent modulo five. The two orbits suffice for the additional Rust check.
+
+
+\page{8}{Reproduction, attribution and limits}
+The bundle uses Python 3.10 or later with assertions enabled and 64-bit Rust, edition 2021. Run \texttt{python -B replay.py} from an extracted copy. The scripts require no downloaded mathematical data. Full logs and the editable source accompany the paper.
+
+\textbf{Matrices.} Each line is an $X$ block, a vertical bar and a $Z$ block. Read each block left to right starting at zero. The seven matrices were reconstructed from hex-packed rows of the search handoff and matched the supplied SHA-256 digests. I used AI tools for the search, proof development, writing and verification. These results rely on checking the matrices, independently of the search heuristic. The bundle reproduces certification and the two restrictions, not the initial discovery run.
+
+\textbf{Checks.} The seven matrices account for 13,172,851,476 weight-four tests. The two explicit restrictions add 4,169,270,070. The parent distance follows from Section 6. For a separate structural control take the rows $(x,z),(u,v)$ in every unordered row pair and stack $x*v+z*u$ as rows of a matrix. Its kernel is the puncture code. The observed rank is $n-1$ for each of the nine shorter matrices and 179 for the explicit parent. Thus none of the nine admits a nonempty proper direct restriction preserving all commutations.
+
+\textbf{Comparison.} The table on page 1 uses data from [3,4]. Prediction values were excluded. The comparison is dated and limited to the named snapshot. Demin [5] had already supplied the neighboring $\co{136,95,8}$, $\co{137,96,8}$, $\co{138,97,8}$, $\co{140,99,8}$ and $\co{142,101,8}$ codes. Appending a fixed qubit to the last also yields parameters $\co{143,101,8}$, without a purity assertion for that extension. I claim none of those six. Theorem 2 concerns a particular puncture code. It does not bound selection of new generators or general quantum puncturing [6].
+
+\sub{References}
+\small
+[1] E. M. Rains. \src{https://arxiv.org/abs/quant-ph/9703048}{Nonbinary Quantum Codes}. See the section on puncture codes and Theorem 3, 1997 preprint.
+
+[2] C. Galindo, F. Hernando and R. Sastriques-Guardiola. 2026. \src{https://arxiv.org/abs/2612.11065}{Steane-Like Enlargements Without Self-Orthogonality Via the Symplectic Product}. arXiv:2612.11065. See (3.3), (4.1) and Tables 1 and 2.
+
+[3] M. Grassl. \src{https://www.codetables.de/}{Bounds on the minimum distance of additive quantum codes}. Data as archived in [4].
+
+[4] M. Girard. \src{https://arxiv.org/abs/2611.08744}{Random encoders and expurgation improve 1,873 entries of the Grassl qubit code tables}. arXiv:2611.08744, 2026. \src{https://github.com/MarinAndreGirard/qubit-stabilizer-codes-2026/blob/main/comparison/codetables-2026-11-04.csv}{4 November comparison data}.
+
+[5] D. Demin. \src{https://doi.org/10.5281/zenodo.25069087}{Seventy-Seven New Pure Binary Qubit Stabilizer Codes via Depth-10 Forward Expurgation and Coordinate-Ascent Repair}. Zenodo, v1, 10 December 2026.
+
+[6] J. S. Gundersen et al. \src{https://arxiv.org/abs/2410.17754}{Puncturing Quantum Stabilizer Codes}. arXiv:2410.17754.
+
+[7] E. M. Rains. \src{https://arxiv.org/abs/quant-ph/9612015}{Quantum Weight Enumerators}. arXiv:quant-ph/9612015.
+\end{document}

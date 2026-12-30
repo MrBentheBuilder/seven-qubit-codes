@@ -1,0 +1,21 @@
+seven 146 k 105 checked rank 41 commuting contribution rank 145
+  logical Z3 Z83 X0 Z124 Y51 X25 X34 X73 35 distinct matching 4+4 syndromes
+seven 149 k 107 checked rank 42 commuting contribution rank 148
+  logical X122 Y54 X62 Z4 Y1 Y143 X33 X110 35 distinct matching 4+4 syndromes
+seven 153 k 111 checked rank 42 commuting contribution rank 152
+  logical X30 Z61 Y73 Z117 X102 X88 Y146 Z51 35 distinct matching 4+4 syndromes
+seven 155 k 113 checked rank 42 commuting contribution rank 154
+  logical Y25 Z53 Y18 X105 Z51 Y23 Z138 X122 35 distinct matching 4+4 syndromes
+seven 157 k 115 checked rank 42 commuting contribution rank 156
+  logical Y124 Y155 Z151 Z113 Y42 Z138 Z123 X69 35 distinct matching 4+4 syndromes
+seven 161 k 119 checked rank 42 commuting contribution rank 160
+  logical Y22 Y94 Z44 Z58 X116 Y79 Z103 X73 35 distinct matching 4+4 syndromes
+seven 163 k 121 checked rank 42 commuting contribution rank 162
+  logical X110 X133 Y26 Y62 Z15 Z77 Y66 Y103 35 distinct matching 4+4 syndromes
+parent 255 k 213 checked rank 42 commuting contribution rank 179
+  logical X9 X57 X92 X94 X116 X117 X135 X154 35 distinct matching 4+4 syndromes
+parent 155 k 113 checked rank 42 commuting contribution rank 154
+  logical X7 X51 X74 X76 X86 X87 X100 X110 35 distinct matching 4+4 syndromes
+parent 163 k 121 checked rank 42 commuting contribution rank 162
+  logical X5 X46 X71 X72 X85 X86 X96 X106 35 distinct matching 4+4 syndromes
+PASS

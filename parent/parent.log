@@ -1,0 +1,23 @@
+H255.txt e24e5873e985836fa66c9faee800d972be9f19d17cf7677e720fe771fce39efe
+255.logical a53ecabd97715215ae73c9d5f48ef907bb64c16f583ffd6cd316d9d310e6d6ba
+n 255 k 213 rank 42, commuting, augmented rank 43, logical weight 8
+H155.txt 3aee24ab0523b43b0b07cbd61ac5e1667326e53b7115586bb0f64448d774ac16
+155.logical b81439e6f39024b80c96447589927175b40c6a5a53ae4b07e9b26e6e15a503be
+n 155 k 113 rank 42, commuting, augmented rank 43, logical weight 8
+H163.txt c40f695b62b112b4373cc57c1b1b541fe783761e6147a0e1bb982d72320dfb15
+163.logical 58749be822560d6f617e73e1a81a609dc9e553d02eeaefe74c47dddc940af6ad
+n 163 k 121 rank 42, commuting, augmented rank 43, logical weight 8
+A1 in Table 1 G1 basis, first column on left
+0000000001
+0101110000
+0111100110
+0111010010
+0110100000
+0110110110
+1111000011
+0101000000
+0110010110
+0101011110
+PASS consecutive field checks for C, C2
+negative controls PASS 155
+negative controls PASS 163

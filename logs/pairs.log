@@ -1,0 +1,5 @@
+n=155 words in shortened C2 of weight 8: 230494, minimum pair incidence 454 at (124,8), Pauli lower bound 1362
+n=155 submitted Pauli pair incidence at (0,1) = 31 from 620 cross-pairs
+n=163 words in shortened C2 of weight 8: 350569, minimum pair incidence 617 at (154,31), Pauli lower bound 1851
+n=163 submitted Pauli pair incidence at (0,1) = 30 from 600 cross-pairs
+PASS
